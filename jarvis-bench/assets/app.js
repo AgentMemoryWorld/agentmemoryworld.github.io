@@ -25,13 +25,16 @@
     if (hh < minH) { hh = minH; ww = hh * a; }
     return [Math.round(ww), Math.round(hh)];
   }
-  const logoImg = (l, size) => `<img class="logo-img" src="assets/logos/${l.file}" alt="${esc(l.name)}" title="${esc(l.name)}" width="${size[0]}" height="${size[1]}" loading="lazy">`;
+  const logoImg = (l, size) => {
+    const revision = ["harvard", "mit", "meta"].includes(l.slug) ? "?v=institutions-20261125" : "";
+    return `<img class="logo-img" src="assets/logos/${l.file}${revision}" alt="${esc(l.name)}" title="${esc(l.name)}" width="${size[0]}" height="${size[1]}" loading="lazy">`;
+  };
 
   /* ---------- MatrAIx lockup (round mark + name; first in every logo row) ---------- */
   const mxLockup = d => PARTNER ? `<a class="mx" href="${PARTNER.url}" title="${esc(PARTNER.name)}"><img src="assets/logos/${PARTNER.file}" alt="" width="${d}" height="${d}"><b>${esc(PARTNER.name)}</b></a>` : "";
 
   /* ---------- hero logo strip ---------- */
-  const INDUSTRY = ["nvidia", "google-research", "amazon", "salesforce", "capitalone", "roblox"];  // shown first, larger, not scrolling
+  const INDUSTRY = ["nvidia", "google-research", "meta", "amazon", "salesforce", "capitalone", "roblox"];  // shown first, larger, not scrolling
   const isIndustry = l => INDUSTRY.includes(l.slug);
   const industryFirst = [...INDUSTRY.map(s => LOGOS.find(l => l.slug === s)).filter(Boolean), ...LOGOS.filter(l => !isIndustry(l))];
   const heroBox = $("#hero-logos");
