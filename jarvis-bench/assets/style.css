@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-inner { height: 64px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 17px/1 var(--f-head); letter-spacing: -.02em; }
-.brand img { width: 28px; height: 28px; }
+.brand img { width: 34px; height: 34px; object-fit: contain; }
 .brand .b2 { font-weight: 700; color: var(--ink-3); }
 .nav-links { display: flex; gap: 22px; margin-left: 8px; }
 .nav-links a { font-size: 14px; color: var(--ink-2); padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; }
@@ -319,13 +319,16 @@ table.lb { width: 100%; border-collapse: collapse; font-size: 14px; }
 .mdl b { font-weight: 600; font-size: 14px; }
 .mdl .f { font: 500 11px/1 var(--f-mono); color: var(--ink-3); margin-left: 2px; }
 .lb td.top { color: var(--ink); font-weight: 600; }
-.lb td.top, .c4 .v.top { position: relative; }
+.lb td.top, .score-bar .v.top { position: relative; }
 .lb td.top::after { content: ""; position: absolute; right: 6px; top: 50%; width: 46px; height: 24px; transform: translateY(-50%); border-radius: 7px; background: rgba(188, 106, 57, .1); box-shadow: inset 0 0 0 1px rgba(188, 106, 57, .22); }
-.c4 .v.top { color: #9A5228; }
-.c4 { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.c4 .trk { width: 110px; height: 7px; border-radius: 99px; background: #F0EBE2; overflow: hidden; }
-.c4 .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #8DBBC9, var(--ipr)); }
-.c4 .v { width: 38px; color: var(--ink); font-weight: 600; }
+.score-bar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.score-bar .trk { width: 110px; height: 7px; flex: none; border-radius: 99px; background: #F0EBE2; overflow: hidden; }
+.score-bar .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #8DBBC9, var(--ipr)); }
+.score-bar .v { width: 38px; flex: none; color: var(--ink); font-weight: 600; }
+.score-bar .v.top { color: #9A5228; }
+.score-bar.c2 .trk { background: #F3E8EC; }
+.score-bar.c2 .fill { background: linear-gradient(90deg, #D7A0B0, #A13958); }
+.score-bar.c2 .v.top { color: #A13958; }
 .delta { font-size: 12px; padding: 2px 6px; border-radius: 6px; }
 .delta.up { color: #A8433A; background: #FCEDEB; }
 .delta.dn { color: #2F6C8F; background: #EAF2F8; }

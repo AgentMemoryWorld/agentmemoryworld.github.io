@@ -145,7 +145,7 @@
       `<th data-key="${k}" class="${lb.key === k ? "sorted" : ""}">${t}<small>${s}</small></th>`).join("")}</tr></thead>`;
     const body = rows.map(r => `<tr><td class="rank">${rank.get(r)}</td>${modelCell(r.name, r.family)}${IPR_COLS.map(([k]) => {
       const v = iprVal(r, k), top = Math.abs(v - best[k]) < 1e-9 ? " top" : "";
-      if (k === "c4") return `<td><div class="c4"><div class="trk"><div class="fill" style="width:${Math.max(0, (v - 0.25) / 0.55 * 100)}%"></div></div><span class="v${top}">${pct(v)}</span></div></td>`;
+      if (k === "c2" || k === "c4") return `<td><div class="score-bar ${k}"><div class="trk" aria-hidden="true"><div class="fill" style="width:${Math.min(100, Math.max(0, (v - 0.25) / 0.55 * 100))}%"></div></div><span class="v${top}">${pct(v)}</span></div></td>`;
       return `<td class="${top.trim()}">${pct(v)}</td>`;
     }).join("")}</tr>`).join("");
     table.innerHTML = head + `<tbody>${body}</tbody>`;
